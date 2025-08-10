@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+</head>
+<body>
+    <button id="pause-btn" class="pause-btn">⏸</button>
+
+    <div class="game-container">
+        <h1 class="game-title">EMOJI CLICKER</h1>
+
+        <div class="score-board">
+            <span>Puntos: <span id="score">0</span></span>
+            <span>Nivel: <span id="level">1</span></span>
+            <div id="record"></div>
+        </div>
+
+        <div class="time-bar-container">
+            <div id="time-bar" class="time-bar"></div>
+        </div>
+
+        <div id="game-area" class="game-area">
+            <div id="game-over" class="game-over" style="display:none;">
+                ¡Game Over!
+            </div>
+            <div id="paused-text" class="paused-text" style="display:none;">
+                ¡Juego pausado!
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">Iniciar</button>
+            <button id="reset-btn">Reiniciar</button>
+            <!-- Botón de cambiar dificultad -->
+            <button id="change-difficulty-btn">Cambiar Dificultad</button>
+        </div>
+
+
+        <p class="instructions">
+            Haz clic o toca el emoji antes de que se acabe el tiempo. Si fallas, pierdes puntos.
+        </p>
+    </div>
+
+
+</body>
+</html>

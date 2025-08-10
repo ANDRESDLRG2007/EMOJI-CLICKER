@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trofeos y Medallas - Emoji Clicker</title>
+  <link rel="stylesheet" href="trofeocss.css" />
+</head>
+<body>
+  <h1 class="titulo-trofeos">Trofeos y Medallas</h1>
+  <div class="dificultad-trofeos">
+    <label for="dificultad-trofeos">Dificultad:</label>
+    <select id="dificultad-trofeos">
+      <option value="facil">Fácil</option>
+      <option value="medio">Medio</option>
+      <option value="demon">Demon</option>
+    </select>
+  </div>
+  <div id="libreria-trofeos" class="libreria-trofeos"></div>
+  <button onclick="window.location.href='index.html'" class="btn-volver">Volver al menú</button>
+
+  <script>
+    // Ejemplo de metas/medallas por dificultad
+    const metasPorDificultad = {
+      facil: [
+        { tipo: "trofeo", emoji: "🏆", mensaje: "Meta fácil alcanzada", nivel: 4, puntos: 20 },
+        { tipo: "medalla", emoji: "🥇", mensaje: "Súper meta fácil", nivel: 8, puntos: 40 }
+      ],
+      medio: [
+        { tipo: "trofeo", emoji: "🏆", mensaje: "Meta media alcanzada", nivel: 6, puntos: 35 },
+        { tipo: "medalla", emoji: "🥇", mensaje: "Súper meta media", nivel: 12, puntos: 70 }
+      ],
+      demon: [
+        { tipo: "trofeo", emoji: "🏆", mensaje: "Meta demoníaca alcanzada", nivel: 10, puntos: 50 },
+        { tipo: "medalla", emoji: "🥇", mensaje: "Súper meta demoníaca", nivel: 20, puntos: 100 }
+      ]
+    };
+
+    function mostrarLibreriaTrofeos() {
+      const dificultad = document.getElementById("dificultad-trofeos").value;
+      const metas = metasPorDificultad[dificultad];
+      const key = `emojiMetas_${dificultad}`;
+      let metasObtenidas = JSON.parse(localStorage.getItem(key)) || [];
+      const contenedor = document.getElementById("libreria-trofeos");
+      contenedor.innerHTML = `<div class="metas-titulo">Trofeos y medallas en <b>${dificultad}</b>:</div>` +
+        metas.map(meta => {
+          const obtenida = metasObtenidas.some(m =>
+            m.tipo === meta.tipo && m.nivel === meta.nivel && m.puntos === meta.puntos
+          );
+          return `<div class="meta-lograda ${obtenida ? '' : 'meta-opaca'}">
+            <span class="meta-emoji">${meta.emoji}</span>
+            <span class="meta-mensaje">${meta.mensaje}</span>
+            <span class="meta-nivel">Nivel: ${meta.nivel}</span>
+            <span class="meta-puntos">Puntos: ${meta.puntos}</span>
+          </div>`;
+        }).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", mostrarLibreriaTrofeos);
+    document.getElementById("dificultad-trofeos").addEventListener("change", mostrarLibreriaTrofeos);
+  </script>
+</body>
+</html>

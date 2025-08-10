@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menú - Emoji Clicker</title>
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <h1 class="titulo-juego">EMOJI CLICKER</h1>
+
+    <div class="menu-container">
+
+      <!-- Nueva frase añadida -->
+      <p class="instruccion-juego">
+        Haz clic o toca el emoji antes de que se acabe el tiempo.
+      </p>
+
+      <p class="descripcion" id="descripcion">
+        MODO FÁCIL: MENOS VELOCIDAD, MÁS TIEMPO Y SOLO EMOJIS BUENOS.
+      </p>
+
+      <div class="reglas" id="reglas">
+        <p>😀 😍 🥳 → <span class="bueno">+1 punto</span></p>
+        <p>⏱ Si dejas pasar uno bueno → <span class="perder">-1 punto</span></p>
+      </div>
+
+      <div class="dificultad">
+        <label for="dificultad">Selecciona dificultad:</label>
+        <select id="dificultad" onchange="actualizarDescripcion()">
+          <option value="facil" selected>Fácil</option>
+          <option value="medio">Medio</option>
+          <option value="demon">Demon</option>
+        </select>
+      </div>
+
+      <button class="btn-iniciar" onclick="iniciarJuego()">
+        Iniciar Juego
+      </button>
+      <button class="btn-trofeos" onclick="window.location.href='trofeos.html'">
+        🏆 Ver Trofeos y Medallas
+      </button>
+    </div>
+
+    <script>
+      function actualizarDescripcion() {
+        const dificultad = document.getElementById("dificultad").value;
+        const descripcion = document.getElementById("descripcion");
+        const reglas = document.getElementById("reglas");
+
+        if (dificultad === "facil") {
+          descripcion.textContent =
+            "MODO FÁCIL 🐢: VELOCIDAD BAJA, MÁS TIEMPO Y SOLO EMOJIS BUENOS.";
+          reglas.innerHTML = `
+            <p>😀 😍 🥳 → <span class="bueno">+1 punto</span></p>
+            <p>⏱ Si dejas pasar uno bueno → <span class="perder">-1 punto</span></p>
+          `;
+        } else if (dificultad === "medio") {
+          descripcion.textContent =
+            "MODO MEDIO: EMOJIS BUENOS Y MALOS. LOS MALOS APARECEN POCO Y QUITAN MENOS PUNTOS/TIEMPO.";
+          reglas.innerHTML = `
+            <p>😀 😍 🥳 → <span class="bueno">+1 punto</span></p>
+            <p>😈 💣 → <span class="malo">-5s y -1 punto</span></p>
+            <p>⏱ Si dejas pasar uno bueno → <span class="perder">-1 punto</span></p>
+          `;
+        } else if (dificultad === "demon") {
+          descripcion.textContent =
+            "MODO DEMON 😈: VELOCIDAD EXTREMA, EMOJIS PEQUEÑOS Y MÚLTIPLES. TEN CUIDADO CON DEMONIOS Y BOMBAS.";
+          reglas.innerHTML = `
+            <p>😀 😍 🥳 → <span class="bueno">+1 punto</span></p>
+            <p>😈 💣 → <span class="malo">-10s Y PIERDES PUNTOS</span></p>
+            <p>⏱ Si dejas pasar uno bueno → <span class="perder">-1 punto</span></p>
+          `;
+        }
+      }
+
+      function iniciarJuego() {
+        const dificultad = document.getElementById("dificultad").value;
+        localStorage.setItem("dificultadEmoji", dificultad);
+        window.location.href = "juego.html";
+      }
+
+      function mostrarTrofeosObtenidos() {
+        const dificultad = document.getElementById("dificultad").value;
+        const key = `emojiMetas_${dificultad}`;
+        let metasGuardadas = JSON.parse(localStorage.getItem(key)) || [];
+        const contenedor = document.getElementById("trofeos-obtenidos");
+        if (!contenedor) return;
+        if (metasGuardadas.length === 0) {
+          contenedor.innerHTML = `<div class="metas-titulo">Trofeos y medallas obtenidos:</div><div class="metas-vacio">Aún no has conseguido ningún trofeo en <b>${dificultad}</b>.</div>`;
+          return;
+        }
+        contenedor.innerHTML = `<div class="metas-titulo">Trofeos y medallas obtenidos:</div>` +
+          metasGuardadas.map(meta =>
+            `<div class="meta-lograda">
+              <span class="meta-emoji">${meta.emoji}</span>
+              <span class="meta-mensaje">${meta.mensaje}</span>
+              <span class="meta-nivel">Nivel: ${meta.nivel || '-'}</span>
+              <span class="meta-puntos">Puntos: ${meta.puntos || '-'}</span>
+            </div>`
+          ).join('');
+      }
+
+      // Mostrar trofeos al cargar y al cambiar dificultad
+      document.addEventListener("DOMContentLoaded", mostrarTrofeosObtenidos);
+      document.getElementById("dificultad").addEventListener("change", mostrarTrofeosObtenidos);
+    </script>
+  </body>
+</html>

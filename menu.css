@@ -1,0 +1,211 @@
+/* Fondo y alineación general */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #0f172a, #1e293b);
+    color: white;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra verticalmente */
+    text-align: center;
+}
+
+/* Estilo del título fuera del cuadro */
+.titulo-juego {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #1dd1a1, #54a0ff, #5f27cd);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* estándar */
+    color: transparent;    /* estándar */
+    animation: gradiente-titulo 6s ease infinite;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes gradiente-titulo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Contenedor del menú */
+.menu-container {
+    background: rgba(50, 54, 63, 0.92);
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    min-height: 60vh; /* Ocupa más largo de pantalla */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    margin: 0 auto; /* Centrado horizontal */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra contenido interno */
+}
+
+/* Descripción */
+.descripcion {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #facc15;
+    margin-bottom: 15px;
+    min-height: 45px;
+    text-transform: uppercase;
+}
+
+/* Reglas */
+.reglas {
+    background: rgba(30, 41, 59, 0.7);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    min-height: 90px;
+}
+
+.reglas p {
+    margin: 5px 0;
+}
+
+.bueno { color: #4ade80; }
+.malo { color: #f87171; }
+.perder { color: #fbbf24; }
+
+/* Selector de dificultad */
+.dificultad {
+    margin-bottom: 20px;
+}
+
+.dificultad label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(51,65,85,0.8);
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Botón iniciar */
+.btn-iniciar {
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.btn-iniciar:hover {
+    background: linear-gradient(to right, #1e40af, #1d4ed8);
+}
+
+/* Botón trofeos */
+.btn-trofeos {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 18px auto 0 auto;
+    padding: 16px 0;
+    font-size: 1.15rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #facc15 60%, #fbbf24 100%);
+    color: #1e293b;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px #222;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 0 #fff2;
+}
+
+.btn-trofeos:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px #facc15;
+    background: linear-gradient(90deg, #fde68a 60%, #fbbf24 100%);
+}
+
+/* Responsive para móviles */
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+        justify-content: flex-start; /* En móviles, empieza más arriba */
+    }
+    .menu-container {
+        width: 100%;
+        max-width: 98vw;
+        padding: 12px;
+        border-radius: 8px;
+        min-height: 70vh; /* Más largo en móviles */
+        margin: 24px auto;
+    }
+    .descripcion, .reglas, .dificultad, .btn-iniciar {
+        font-size: 0.95rem;
+    }
+    .titulo-juego {
+        font-size: 2rem;
+    }
+}
+.metas-obtenidas {
+    margin: 20px auto;
+    background: #f5f5f5;
+    border-radius: 16px;
+    padding: 16px;
+    max-width: 350px;
+    box-shadow: 0 0 10px #bbb;
+    text-align: left;
+}
+.metas-titulo {
+    font-weight: bold;
+    color: #1976d2;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+.meta-lograda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    box-shadow: 0 0 4px #ddd;
+}
+.meta-emoji {
+    font-size: 1.7rem;
+}
+.meta-mensaje {
+    font-size: 1rem;
+    color: #333;
+    flex: 1;
+}
+.meta-nivel, .meta-puntos {
+    font-size: 0.9rem;
+    color: #666;
+}
+.metas-vacio {
+    color: #888;
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
